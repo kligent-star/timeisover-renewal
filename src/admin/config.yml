@@ -1,15 +1,15 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: kligent-star/timeisover-renewal
   branch: main
-
-local_backend: true
+  use_graphql: true
 
 media_folder: "src/uploads"
 public_folder: "/uploads"
 locale: "ko"
 
-site_url: "https://timeisover.netlify.app"
-display_url: "https://timeisover.netlify.app"
+site_url: "https://timeisover-renewal.netlify.app"
+display_url: "https://timeisover-renewal.netlify.app"
 logo_url: "/favicon.svg"
 
 collections:
