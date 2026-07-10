@@ -4,10 +4,10 @@
   "private": true,
   "description": "TIME IS OVER renewed ministry website with daily Scripture cards and Decap CMS admin.",
   "scripts": {
-    "start": "eleventy --serve --watch",
-    "build": "eleventy"
+    "start": "npx @11ty/eleventy --serve --watch",
+    "build": "npx @11ty/eleventy"
   },
-  "devDependencies": {
+  "dependencies": {
     "@11ty/eleventy": "^2.0.1"
   }
 }
