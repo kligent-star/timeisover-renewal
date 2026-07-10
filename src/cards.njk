@@ -1,0 +1,21 @@
+---
+layout: base.njk
+title: 말씀카드
+description: 매일 업데이트되는 회개와 거룩함 말씀카드 모음
+permalink: /cards/
+---
+<section class="page-hero">
+  <div class="container narrow">
+    <p class="eyebrow">Scripture Cards</p>
+    <h1>말씀카드 모음</h1>
+    <p>날짜별로 말씀카드를 올리면 이곳에 자동으로 최신순 정렬됩니다.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container cards-grid">
+    {% for card in collections.cards %}
+      {% include "card-preview.njk" %}
+    {% endfor %}
+  </div>
+</section>

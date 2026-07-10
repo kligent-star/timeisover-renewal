@@ -1,0 +1,84 @@
+---
+layout: base.njk
+title: 회개와 거룩함
+description: 회개와 거룩함, 영원한 복음, 메시아의 오심을 준비하는 말씀카드와 메시지
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">회개와 거룩함 · 영원한 복음</p>
+      <h1>메시아의 오심을 준비하십시오.</h1>
+      <p class="lead">하나님을 두려워하며 그에게 영광을 돌리라. 지금은 죄에서 돌이켜 거룩함을 따를 때입니다.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="/cards/">오늘의 말씀카드 보기</a>
+        <a class="button secondary" href="#gospel">복음 메시지 읽기</a>
+      </div>
+    </div>
+    <aside class="verse-panel" aria-label="핵심 말씀">
+      <span>{{ site.primaryVerse }}</span>
+      <blockquote>{{ site.primaryVerseText }}</blockquote>
+      <hr>
+      <span>요한계시록 14:6-7</span>
+      <blockquote>영원한 복음… 하나님을 두려워하며 그에게 영광을 돌리라. 이는 그의 심판의 시간이 이르렀음이니.</blockquote>
+    </aside>
+  </div>
+</section>
+
+<section class="section latest-section">
+  <div class="container section-heading">
+    <p class="eyebrow">Daily Scripture Card</p>
+    <h2>오늘의 말씀카드</h2>
+    <p>매일 새 말씀카드 이미지를 올리고, 짧은 권면과 성경구절을 함께 게시할 수 있습니다.</p>
+  </div>
+  <div class="container latest-grid">
+    {% set latestCards = collections.cards | limit(3) %}
+    {% for card in latestCards %}
+      {% include "card-preview.njk" %}
+    {% endfor %}
+  </div>
+  <div class="container center">
+    <a class="button secondary" href="/cards/">전체 말씀카드 보기</a>
+  </div>
+</section>
+
+<section class="section gospel-section" id="gospel">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Eternal Gospel</p>
+      <h2>주님의 길을 예비하라</h2>
+      <p>예수 그리스도의 보혈은 죄인을 변화시키는 능력입니다. 은혜를 가볍게 여기지 말고, 세상과 죄에서 돌이켜 주님께 돌아와야 합니다.</p>
+      <p>복음은 단순한 위로가 아니라 거룩하신 하나님 앞에서 회개와 믿음, 순종과 거룩함으로 나아오라는 부르심입니다.</p>
+    </div>
+    <div class="callout">
+      <h3>핵심 방향</h3>
+      <ul class="check-list">
+        <li>예수님의 십자가와 보혈</li>
+        <li>죄에서 돌이키는 회개</li>
+        <li>거룩함과 의로움의 회복</li>
+        <li>주 예수 그리스도의 다시 오심 준비</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section live-section" id="live">
+  <div class="container section-heading">
+    <p class="eyebrow">Worship & Message</p>
+    <h2>예배와 메시지 바로가기</h2>
+    <p>유입된 사람이 바로 말씀을 들을 수 있도록 가장 중요한 링크만 정리했습니다.</p>
+  </div>
+  <div class="container link-grid">
+    <a class="link-card" href="{{ site.youtube }}" rel="noopener">
+      <strong>유튜브 엘리야의외침</strong>
+      <span>매일 메시지와 예배 영상 보기</span>
+    </a>
+    <a class="link-card" href="{{ site.naverBlog }}" rel="noopener">
+      <strong>네이버 블로그</strong>
+      <span>공지, 예언말씀, 글 자료 보기</span>
+    </a>
+    <a class="link-card" href="mailto:{{ site.email }}">
+      <strong>사역회 문의</strong>
+      <span>{{ site.email }}</span>
+    </a>
+  </div>
+</section>

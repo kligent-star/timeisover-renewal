@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:title" content="{% if title %}{{ title }} | {% endif %}{{ site.title }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  {% if image %}<meta property="og:image" content="{{ site.url }}{{ image }}">{% endif %}
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/css/style.css" as="style">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="TIME IS OVER 홈">
+        <span class="brand-mark">✦</span>
+        <span>
+          <strong>TIME IS OVER</strong>
+          <small>MESSIAH IS COMING</small>
+        </span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>메뉴</button>
+      <nav class="site-nav" id="site-nav" data-nav>
+        <a href="/cards/">말씀카드</a>
+        <a href="/#gospel">영원한 복음</a>
+        <a href="/#live">예배·라디오</a>
+        <a href="/#contact">문의</a>
+        <a class="nav-cta" href="/admin/">카드 올리기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <h2>TIME IS OVER</h2>
+        <p>회개와 거룩함을 따르며, 주 예수 그리스도의 다시 오심을 준비합니다.</p>
+      </div>
+      <div>
+        <h3>문의</h3>
+        <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        <p class="muted">말씀카드와 메시지는 매일 업데이트할 수 있습니다.</p>
+      </div>
+      <div>
+        <h3>바로가기</h3>
+        <p><a href="{{ site.youtube }}" rel="noopener">유튜브 엘리야의외침</a></p>
+        <p><a href="{{ site.naverBlog }}" rel="noopener">네이버 블로그</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>© {{ site.title }}. Repentance · Holiness · Eternal Gospel.</small>
+      <a href="#main">위로</a>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

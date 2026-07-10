@@ -1,0 +1,36 @@
+# Git Gateway가 Netlify 계정에서 새로 활성화되지 않거나 권장되지 않는 경우 사용하는 예시입니다.
+# 아래 repo 값을 본인 GitHub 저장소명으로 바꾼 뒤 이 파일 내용을 config.yml에 복사하세요.
+backend:
+  name: github
+  repo: your-github-id/timeisover-renewal
+  branch: main
+  use_graphql: true
+
+media_folder: "src/uploads"
+public_folder: "/uploads"
+locale: "ko"
+
+site_url: "https://timeisover.netlify.app"
+display_url: "https://timeisover.netlify.app"
+logo_url: "/favicon.svg"
+
+collections:
+  - name: "cards"
+    label: "말씀카드"
+    label_singular: "말씀카드"
+    folder: "src/cards"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "cards/{{slug}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "레이아웃", name: "layout", widget: "hidden", default: "single-card.njk" }
+      - { label: "제목", name: "title", widget: "string" }
+      - { label: "날짜", name: "date", widget: "datetime", default: "{{now}}", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
+      - { label: "성경구절", name: "verse", widget: "string", required: false }
+      - { label: "말씀카드 이미지", name: "image", widget: "image", required: false }
+      - { label: "요약 문구", name: "summary", widget: "text", required: false }
+      - { label: "태그", name: "tags", widget: "list", required: false, default: ["회개", "거룩"] }
+      - { label: "본문", name: "body", widget: "markdown" }

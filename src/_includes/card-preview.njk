@@ -1,0 +1,16 @@
+<article class="card-preview">
+  <a class="card-image" href="{{ card.url }}" aria-label="{{ card.data.title }} 자세히 보기">
+    {% if card.data.image %}
+      <img src="{{ card.data.image }}" alt="{{ card.data.title }} 말씀카드" loading="lazy">
+    {% else %}
+      <div class="image-fallback">말씀<br>카드</div>
+    {% endif %}
+  </a>
+  <div class="card-body">
+    <time datetime="{{ card.date | date: '%Y-%m-%d' }}">{{ card.date | dateKo }}</time>
+    <h3><a href="{{ card.url }}">{{ card.data.title }}</a></h3>
+    {% if card.data.verse %}<p class="verse">{{ card.data.verse }}</p>{% endif %}
+    {% if card.data.summary %}<p>{{ card.data.summary }}</p>{% endif %}
+    <a class="text-link" href="{{ card.url }}">읽기 →</a>
+  </div>
+</article>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://timeisover.netlify.app/sitemap.xml

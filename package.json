@@ -1,0 +1,13 @@
+{
+  "name": "timeisover-renewal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TIME IS OVER renewed ministry website with daily Scripture cards and Decap CMS admin.",
+  "scripts": {
+    "start": "eleventy --serve --watch",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1"
+  }
+}

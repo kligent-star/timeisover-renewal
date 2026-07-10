@@ -1,0 +1,26 @@
+---
+layout: base.njk
+---
+<article class="card-page">
+  <header class="page-hero">
+    <div class="container narrow">
+      <p class="eyebrow">{{ date | dateKo }}</p>
+      <h1>{{ title }}</h1>
+      {% if verse %}<p class="lead verse">{{ verse }}</p>{% endif %}
+    </div>
+  </header>
+
+  <div class="container narrow content-wrap">
+    {% if image %}
+      <img class="full-card-image" src="{{ image }}" alt="{{ title }} 말씀카드">
+    {% endif %}
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+    <div class="share-box">
+      <p>이 말씀카드를 주변에 공유하여 회개와 거룩함의 복음을 전하세요.</p>
+      <button class="button secondary" type="button" data-copy-link>링크 복사</button>
+      <a class="button primary" href="/cards/">다른 말씀카드 보기</a>
+    </div>
+  </div>
+</article>
